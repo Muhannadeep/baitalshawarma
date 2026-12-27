@@ -1,4 +1,4 @@
-/* إضافات إبداعية لصفحة كازا باستا — لا تغيّر أي شي موجود */
+/* إضافات إبداعية — لا تغيّر أي شي موجود */
 .fx-stage{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(120% 130% at 18% 45%,#9c1f12 0,#5A0000 52%,#340000 100%);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;min-height:430px}
 .fx-txt{padding:32px 32px 32px 0;display:grid;gap:14px;justify-items:start;position:relative;z-index:2}
 .fx-txt p{margin:0;line-height:1.7;color:#FFE3D6;font-size:16px}
