@@ -132,7 +132,7 @@ def site(dp, img, *files):
         print('NEED_PHOTO', *dict.fromkeys(need))
         sys.exit(3)
     d['client'] = lst.get('client') or d['client']
-    d['cp'] = {**d['cp'], 'title': cp.get('title') or lst.get('name') or d['cp']['title'], 'accent': cp.get('accent') or d['cp']['accent']}
+    d['cp'] = {**d['cp'], 'title': cp.get('title') or lst.get('name') or d['cp']['title'], 'accent': cp.get('accent') or d['cp']['accent'], 'idea': cp.get('idea') or ''}
     d.update(inf=inf, res=res, camp=CA.get(LID, {}))
     if snap() == before:
         return print('NOCHANGE')
