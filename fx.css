@@ -54,3 +54,4 @@
 
 .fx-stage.bait{background:radial-gradient(120% 130% at 22% 50%,#ff7a35 0,#ee5d20 45%,#b63c0b 100%)}.fx-stage.bait .fx-lbl{color:#fff}.fx-stage.bait .fx-txt p,.fx-stage.bait .fx-fill{color:#fff}.fx-stage.bait .fx-fill s{background:#fff}.fx-stage.bait .fx-btn{color:#8f2a06}
 .fx-nat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;width:100%}.fx-nat div{display:grid;justify-items:center;gap:4px}.fx-nat .flg{width:54px;height:54px}.fx-nat b{font-size:20px}.fx-nat small{font-size:13px}
+.fx-stage.bait .fx-cv{background:radial-gradient(closest-side,#fff 0,#fffaf4 48%,rgba(255,236,218,.55) 72%,rgba(255,236,218,0) 100%)}
