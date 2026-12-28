@@ -22,6 +22,20 @@ https = lambda u: u if isinstance(u, str) and u.startswith('https://') else ''
 num = lambda v: int(v) if isinstance(v, (int, float)) and v > 0 else 0
 
 
+def split_views(c):
+    """مشاهدات كل منصة: من vp إذا مجموعها يطابق views، أو كلها لمنصة وحدة إذا روابطه من منصة وحدة"""
+    v, vp = num(c.get('views')), c.get('vp')
+    if not v:
+        return None
+    if isinstance(vp, dict):
+        o = {k: num(vp.get(k)) for k in ('tt', 'ig') if k in vp}
+        if o and sum(o.values()) == v:
+            return o
+    hosts = {'tt' if 'tiktok.com/' in u else 'ig' if 'instagram.com/' in u else 'other'
+             for u in (https(c.get(k)) for k in ('link', 'link2', 'link3')) if u}
+    return {hosts.pop(): v} if len(hosts) == 1 else None
+
+
 def load(p):
     o = {}
     if p == '-':
@@ -114,11 +128,14 @@ def site(dp, img, *files):
         f = max(fp.values()) if r['read'] else num(x.get('f'))
         r['fol'] = sum(fp.values()) if fp and max(fp.values()) == f else f
         r['fp'] = fp
-        for k in RKEYS + ['nat', 'natl', 'date', 'note']:
+        for k in RKEYS + ['vp', 'nat', 'natl', 'date', 'note']:
             r.pop(k, None)
         nat = {k: x[k] for k in ('nat', 'natl') if x.get(k)}
         r.update(id=i, n=fixn(x['n']), a=a, plat=plats[0] if plats else 'منصات أخرى', **nat)
         r.update({k: v for k, v in C.get(LID + '__' + i, {}).items() if k in RKEYS and v is not None})
+        vp = split_views(C.get(LID + '__' + i, {}))
+        if vp:
+            r['vp'] = vp
         if 'link' in r:
             r['link'] = https(r['link'])
         if r.get('st') not in ('done', 'no', 'wait'):
