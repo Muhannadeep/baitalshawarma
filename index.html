@@ -313,6 +313,8 @@ function outputsHTML(d){
 // مقاطع قصيرة (8 ثواني) من إعلانات المؤثرين: رقم المؤثر → ملف داخل مجلد clips
 const CLIPS={bs28:'clips/bs28',bs10:'clips/bs10'};
 const clip=(r,c)=>CLIPS[r.id]?`<video class="${c}" src="${CLIPS[r.id]}.mp4" poster="${CLIPS[r.id]}.jpg" ${RMO()?'':'autoplay'} muted loop playsinline preload="metadata" aria-label="مقطع من إعلان ${esc(r.n)}"></video>`:'';
+// الآيفون في وضع توفير الطاقة يمنع تشغيل الفيديو لحاله، فنبدّله بصورة متحركة
+const playClips=()=>{if(RMO())return;document.querySelectorAll('video.phclip').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(e=>{if(e.name!=='NotAllowedError'||!v.isConnected)return;const i=new Image();i.className=v.className;i.alt=v.getAttribute('aria-label')||'';i.onload=()=>v.replaceWith(i);i.src=v.getAttribute('src').replace(/\.mp4$/,'.webp')})})};
 const accs=x=>{const L=Object.entries(x.links||{}).filter(([p,u])=>safe(u));if(!L.length)return '';return `<div class="kacc">${L.map(([p,u])=>{const m=u.match(/(?:tiktok\.com\/@|instagram\.com\/)([\w.\-]+)/);return `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="حساب ${esc(x.n)} في ${esc(p)}">${ic(p)}<span dir="ltr">${m?'@'+esc(m[1]):esc(p)}</span></a>`}).join('')}</div>`};
 const fancyT=t=>{const w=String(t||'').split(/\s+/).filter(Boolean);if(w.length<3)return `<span class="tw">${esc(t)}</span>`;const k=w.length>3?2:1;return w.map((x,i)=>i===1?`<span class="tw hl">${esc(x)}</span>`:`<span class="tw">${esc(x)}</span>`).join(' ')};
 
@@ -351,7 +353,7 @@ function render(d){
   document.body.classList.add('outmode');
   document.getElementById('app').innerHTML=outputsHTML(d)+`<footer>DEEP Campaign · deepcampaigns.com</footer>`;
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('on',x===b))});
-  tickClock();wireFx();
+  tickClock();wireFx();playClips();
   window.__cp=d;dispatchEvent(new Event('cp:ready'));
 }
 document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!/\/img\//.test(im.src))return;const b=im.closest('.kc,.cpd'),h=b&&b.querySelector('h3,strong');if(h){const t=document.createElement('span');t.textContent=h.textContent[0]||'؟';im.replaceWith(t)}else im.remove()},true);
