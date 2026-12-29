@@ -311,7 +311,7 @@ function outputsHTML(d){
   </div></div>`}
 
 // مقاطع قصيرة (8 ثواني) من إعلانات المؤثرين: رقم المؤثر → ملف داخل مجلد clips
-const CLIPS={bs28:'clips/bs28',bs10:'clips/bs10'};
+const CLIPS={bs28:'clips/bs28',bs10:'clips/bs10',bs15:'clips/bs15'};
 const clip=(r,c)=>CLIPS[r.id]?`<video class="${c}" src="${CLIPS[r.id]}.mp4" poster="${CLIPS[r.id]}.jpg" ${RMO()?'':'autoplay'} muted loop playsinline preload="metadata" aria-label="مقطع من إعلان ${esc(r.n)}"></video>`:'';
 // الآيفون في وضع توفير الطاقة يمنع تشغيل الفيديو لحاله، فنبدّله بصورة متحركة
 const playClips=()=>{if(RMO())return;document.querySelectorAll('video.phclip').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(e=>{if(e.name!=='NotAllowedError'||!v.isConnected)return;const i=new Image();i.className=v.className;i.alt=v.getAttribute('aria-label')||'';i.onload=()=>v.replaceWith(i);i.src=v.getAttribute('src').replace(/\.mp4$/,'.webp')})})};
