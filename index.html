@@ -281,7 +281,7 @@ function outputsHTML(d){
   return `<div class="cdl">
   <aside class="cside" aria-label="قائمة لوحة المتابعة"><div class="sin">
    <div class="sbrand">${STAR}<div><b>DEEP Stage</b><small>لوحة متابعة الحملة</small></div></div>
-   <div class="sinfo"><div class="supd"><i class="clive"></i><span>آخر تحديث للأرقام<b>${last?esc(tAr(last)):'قريبًا'}</b></span></div>${cd}</div>
+   <div class="sinfo">${cd}</div>
    <nav class="snav">${[['o-top','نظرة عامة'],['o-grid','النشر والمشاهدات'],['o-ads','الإعلانات'],['o-chart','المشاهدات يوميًا'],['o-map',(d.inf||[]).some(x=>x.nat)?'الجنسيات':'الخريطة'],['o-table','أرقام كل مؤثر']].map(([k,t],i)=>`<button type="button" data-go="${k}" class="${i?'':'on'}">${t}</button>`).join('')}</nav>
    <div class="shd">التنبيهات</div><ul class="sal">${al.slice(0,5).map(([i,t,w])=>`<li><i aria-hidden="true">${i}</i><span>${esc(t)}${w?`<small>${esc(w)}</small>`:''}</span></li>`).join('')||'<li><span>ما فيه تنبيهات للحين</span></li>'}</ul>
    <div class="shd">توزيع المنصات</div><div class="spl">${Object.entries(pm).filter(([k])=>d.list!=='l1798018437242'||k!=='إنستقرام').sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<div><span><i style="background:${PLC[k]||'#888'}"></i>${esc(k)}</span><b>${v.n}</b><em>${Math.round(v.n/rows.length*100)}%</em><s style="width:${v.n/rows.length*100}%;background:${PLC[k]||'#888'}"></s><small>نشر ${v.d} من ${v.n}</small></div>`).join('')}</div>
