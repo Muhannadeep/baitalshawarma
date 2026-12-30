@@ -258,7 +258,7 @@ function dayChart(R){const by={};R.forEach(r=>{const lg=Array.isArray(r.vlog)&&r
 const agoAr=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'الحين';if(m<60)return `قبل ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return `قبل ${h} ساعة`;const dd=Math.round(h/24);return dd===1?'أمس':`قبل ${dd} أيام`};
 const adLinks=r=>[...new Set([r.link,r.link2,r.link3].map(safe).filter(Boolean))].map(u=>[u,/tiktok\.com\//.test(u)?'تيك توك':/instagram\.com\//.test(u)?'إنستقرام':/facebook\.com\/|fb\.watch\//.test(u)?'فيسبوك':/snapchat\.com\//.test(u)?'سناب':'']);
 const adTxt=p=>p?`إعلان ${p}`:'شاهد الإعلان';
-const vpLi=P=>{const W=P.filter(r=>r.views>0);if(!W.length||W.some(r=>!r.vp))return '';const t=k=>W.reduce((a,r)=>a+(r.vp[k]||0),0),f=n=>n?fmt(n):'0';return `<li><span>${ic('تيك توك')} مشاهدات التيك توك</span><b>${f(t('tt'))}</b></li><li><span>${ic('إنستقرام')} مشاهدات الإنستقرام</span><b>${f(t('ig'))}</b></li>`};
+const vpLi=P=>{const W=P.filter(r=>r.views>0);if(!W.length||W.some(r=>!r.vp))return '';const t=k=>W.reduce((a,r)=>a+(r.vp[k]||0),0),f=n=>n?fmt(n):'0';return `<li><span>${ic('تيك توك')} مشاهدات التيك توك</span><b>${f(t('tt'))}</b></li><li><span>${ic('إنستقرام')} مشاهدات الإنستقرام</span><b>${f(t('ig'))}</b></li><li><span>${ic('فيسبوك')} مشاهدات الفيسبوك</span><b>${f(t('fb'))}</b></li>`};
 const PLC={'فيسبوك':'#1877F2','تيك توك':'#25F4EE','سناب':'#FFFC00','إنستقرام':'#E1306C','انستقرام':'#E1306C','يوتيوب':'#FF0000','إكس':'#ffffff'};
 function outputsHTML(d){
   const R=d.res||[],C=d.camp||{},inf=d.inf||[],cp={...D,...d.cp};

@@ -28,10 +28,10 @@ def split_views(c):
     if not v:
         return None
     if isinstance(vp, dict):
-        o = {k: num(vp.get(k)) for k in ('tt', 'ig', 'other') if k in vp}
+        o = {k: num(vp.get(k)) for k in ('tt', 'ig', 'fb', 'other') if k in vp}
         if o and sum(o.values()) == v:
             return o
-    hosts = {'tt' if 'tiktok.com/' in u else 'ig' if 'instagram.com/' in u else 'other'
+    hosts = {'tt' if 'tiktok.com/' in u else 'ig' if 'instagram.com/' in u else 'fb' if 'facebook.com/' in u or 'fb.watch/' in u else 'other'
              for u in (https(c.get(k)) for k in ('link', 'link2', 'link3')) if u}
     return {hosts.pop(): v} if len(hosts) == 1 else None
 
